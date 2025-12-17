@@ -1,20 +1,21 @@
+import os
 from datetime import date, datetime
-
 from tabulate import tabulate
-
 import mariadb
-
 import safe_config
 
 #######################################
 
-### Change to your own parameters ! ###
-
-SERVER_IP       = safe_config.SERVER_IP
 DB_NAME         = safe_config.DB_NAME
 READ_USER       = safe_config.READ_USER
 READ_USER_PWD   = safe_config.READ_USER_PWD
 
+IN_DOCKER = os.getenv("RUNNING_IN_DOCKER") == "1"
+
+if IN_DOCKER:
+    HOST_NAME = "mariadb"
+else:
+    HOST_NAME = "localhost"
 
 #######################################
 
@@ -24,7 +25,7 @@ LIMIT = 8  # Number of output users
 config = {
     'user': READ_USER,
     'password': READ_USER_PWD,
-    'host': SERVER_IP,
+    'host': HOST_NAME,
     'database': DB_NAME,
     'port': 3306 
 }

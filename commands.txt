@@ -26,3 +26,32 @@ docker load -i caveimage.tar
 
 run with port forwarding:
 docker run -p 8000:8000 shiny-app
+
+==============================
+
+docker compose up
+
+docker compose down -v
+docker compose up  
+
+==============================
+
+docker compose build
+
+docker compose up mariadb 
+docker compose up app      
+
+
+docker compose up -d mariadb
+docker compose run --rm app
+
+==============================
+
+docker system df
+docker rmi <id>
+docker builder prune
+docker stats
+
+==============================
+
+

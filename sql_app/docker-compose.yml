@@ -1,0 +1,44 @@
+
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: mariadb
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: mainDB
+      MYSQL_USER: db_reader
+      MYSQL_PASSWORD: dummy_reader_pwd
+      RUNNING_IN_DOCKER: 1
+
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mariadb_root_password
+
+    secrets:
+      - mariadb_root_password
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./db/training_users_dump.sql:/docker-entrypoint-initdb.d/dump.sql
+
+    ports:
+      - "3306:3306"
+
+  app:
+    container_name: app
+    restart: no
+
+    build:
+      context: ./app 
+
+    depends_on:
+      - mariadb
+
+    environment:
+      RUNNING_IN_DOCKER: 1
+
+secrets:
+  mariadb_root_password:
+    file: ./secrets/mariadb_root_password.txt
+
+volumes:
+  mariadb_data:
