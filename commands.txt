@@ -1,0 +1,28 @@
+
+list of images: docker images
+
+run:  docker run --rm <name_of_container>
+
+
+==============================
+
+build: docker build -t <my-hello-app> <dir>
+
+From local dir:
+docker build -t cave-hello-app .
+
+export:
+
+docker save -o caveimage.tar cave-hello-app
+
+export with compression:
+
+docker save cave-hello-app | gzip > caveimage.tar.gz
+
+import:
+
+gunzip caveimage.tar.gz
+docker load -i caveimage.tar
+
+run with port forwarding:
+docker run -p 8000:8000 shiny-app
