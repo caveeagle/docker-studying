@@ -1,0 +1,20 @@
+
+dism.exe /Online /Enable-Feature:Microsoft-Hyper-V /All
+
+dism.exe /Online /Disable-Feature:Microsoft-Hyper-V-All
+
+Проверка:
+Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All
+
+Служба (проверка):
+Get-Service -Name vmms
+
+Контейнеры:
+Enable-WindowsOptionalFeature -Online -FeatureName Containers -All
+
+
+DOCKER:
+
+docker --version
+docker run hello-world
+
